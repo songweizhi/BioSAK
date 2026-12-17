@@ -1,5 +1,14 @@
-1.130.3
+1.133.4
 - fixed bugs
+
+1.133.0
+- new modules added: get_hit_seq
+
+1.132.0
+- new modules added: countXXV
+
+1.131.0
+- new modules added: cluster_df
 
 1.130.0
 - new modules added: dbCAN3

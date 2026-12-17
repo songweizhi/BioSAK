@@ -10,9 +10,11 @@ sra_usage = '''
 Requirement: sratoolkit
 BioSAK sra -i sra_id.txt -o op_dir -t 12
 
-# the format of input file (tab separated)
+# the format of input file (tab separated, must have two columns)
 SRS5161477	IR1T0
 SRS5161479	IR2T0
+SRS5161475	SRS5161475
+SRS5161476	SRS5161476
 
 ==============================================
 '''

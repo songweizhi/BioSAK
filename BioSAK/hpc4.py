@@ -53,7 +53,10 @@ def hpc4(args):
     js_file_handle.write('#SBATCH -J %s\n'          % job_name)
     if queue_name in ['amd', 'intel', 'gpu-a30', 'gpu-l20', 'gpu-rtx5880']:
         js_file_handle.write('#SBATCH -A %s\n'      % setting_a)
-    js_file_handle.write('#SBATCH -p %s\n\n'        % queue_name)
+    js_file_handle.write('#SBATCH -p %s\n'        % queue_name)
+    js_file_handle.write('#SBATCH --output=%x_%j.out\n')
+    # js_file_handle.write('#SBATCH --error=%x_%j.err\n')
+    js_file_handle.write('\n')
     js_file_handle.write('cd $SLURM_SUBMIT_DIR\n\n')
 
     if conda_env is not None:
@@ -78,9 +81,7 @@ def hpc4(args):
             js_file_handle.write('srun -n %s %s\n' % (core_num_per_cmd, cmd_list[-1]))
         else:
             js_file_handle.write('srun -n %s BioSAK srun -c "%s"\n' % (core_num_per_cmd, cmd_list[-1]))
-
         js_file_handle.write('wait\n')
-
     js_file_handle.close()
 
     # submit jobscript

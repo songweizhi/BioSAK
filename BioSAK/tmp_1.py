@@ -110,14 +110,18 @@ def get_df(overview_file_list, cazy_fam_activities_txt, op_df_txt, op_df_txt_wit
             stast_txt_handle.write('%s\t%s\t%s\n' % (each_id, current_dict[each_id], cazy_desc_dict.get(each_id, 'na')))
         stast_txt_handle.close()
 
+    # filter stats_dod
+    print(stats_dod)
 
-file_dir = '/Users/songweizhi/Desktop/overview_files'
+
+
+
+
+file_dir = '/Users/songweizhi/Desktop/Sponge_r226/11_Functional_enrichment_analysis/annotation_dbCAN3_overview_files'
 file_ext = 'txt'
-
 
 file_re = '%s/*.%s' % (file_dir, file_ext)
 overview_file_list = glob.glob(file_re)
-
 
 cazy_fam_activities_txt = '/Users/songweizhi/DB/dbcan3/CAZyDB.fam-activities.txt'
 op_df_txt               = '/Users/songweizhi/Desktop/annotation_dbCAN3_df.txt'

@@ -33,6 +33,7 @@ BioSAK/Reads_simulator.py
 BioSAK/RunGraphMB.py
 BioSAK/SILVA_for_BLCA.py
 BioSAK/SankeyTaxon.py
+BioSAK/SingleLineSeq.py
 BioSAK/SubsampleLongReads.py
 BioSAK/Tax4Fun2IndOTU.py
 BioSAK/UNITE_for_BLCA.py
@@ -69,15 +70,19 @@ BioSAK/cdb.py
 BioSAK/cdb_to_itol_piechart.py
 BioSAK/cdd2cog.pl
 BioSAK/checkm_marker.py
+BioSAK/cluster_df.R
+BioSAK/cluster_df.py
 BioSAK/combine_fun_stats.py
 BioSAK/combine_low_abd_otu.py
 BioSAK/compare.py
+BioSAK/countXXV.py
 BioSAK/count_num.py
 BioSAK/cross_link_seqs.py
 BioSAK/dbCAN.py
 BioSAK/dbCAN3.py
 BioSAK/download_GenBank_genome_subset_prokaryotes_csv.py
 BioSAK/enrich.py
+BioSAK/equal_len_taxa.py
 BioSAK/exe_cmds.py
 BioSAK/ezaai2mat.py
 BioSAK/fa2id.py
@@ -105,6 +110,7 @@ BioSAK/get_eu_otu.py
 BioSAK/get_gene_depth.py
 BioSAK/get_genome.py
 BioSAK/get_gnm_size.py
+BioSAK/get_hit_seq.py
 BioSAK/get_ko_gene_seqs.py
 BioSAK/get_krona_plot.py
 BioSAK/get_reads_from_sam.py
@@ -122,6 +128,7 @@ BioSAK/ko00001.keg
 BioSAK/koala.py
 BioSAK/link_16S_MAG.py
 BioSAK/link_16s.py
+BioSAK/log_df.py
 BioSAK/magabund.py
 BioSAK/magabund2.py
 BioSAK/manipulator_fasta.py
@@ -185,6 +192,8 @@ BioSAK/subset_gene_by_gnm.py
 BioSAK/subset_tree.py
 BioSAK/taxdump.py
 BioSAK/tmp_1.py
+BioSAK/tmp_2.py
+BioSAK/tmp_3.py
 BioSAK/top_16S_hits.py
 BioSAK/top_hits_in_a_group.py
 BioSAK/transpose.py

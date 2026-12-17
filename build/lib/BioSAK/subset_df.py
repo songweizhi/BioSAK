@@ -12,6 +12,10 @@ BioSAK subset_df -i demo_df.txt -c col_id.txt -o df_subset.txt -e -rm0col
 BioSAK subset_df -i demo_df.txt -r row_id.txt -c col_id.txt -o df_subset.txt -e
 BioSAK subset_df -i demo_df.txt -r row_id.txt -c col_id.txt -o df_subset.txt -b -m
 
+BioSAK subset_df -i demo_df.txt -r row_id.txt -o df_subset.txt -col_desc /Users/songweizhi/DB/arCOG18/arCOGdef.tab
+BioSAK subset_df -i demo_df.txt -r row_id.txt -o df_subset.txt -col_desc /Users/songweizhi/DB/KEGG_20260510/ko00001.keg
+BioSAK subset_df -i demo_df.txt -r row_id.txt -o df_subset.txt -col_desc /Users/songweizhi/DB/dbcan3/CAZyDB.fam-activities
+
 # Note
 1. If the "-c" or "-r" file contains multiple columns (tab separated), the 1st 
    column will be used. 
@@ -48,6 +52,7 @@ def subset_df(args):
     skip1row            = args['skip1row']
     exclude_rows_cols   = args['e']
     rm_zero_col         = args['rm0col']
+    rm_na_col           = args['rm_na_col']
     sort_row            = args['sr']
     sort_col            = args['sc']
     col_desc_txt        = args['col_desc']
@@ -107,6 +112,21 @@ def subset_df(args):
                 if len(each_fam_split) == 2:
                     fam_id = each_fam_split[0]
                     fam_activities = each_fam_split[1]
+                    fam_activities = fam_activities.replace('\t', '_')
+                    fam_activities = fam_activities.replace(' ', '_')
+                    fam_activities = fam_activities.replace('_/_', '/')
+                    fam_activities = fam_activities.replace(';_', ';')
+                    fam_activities = fam_activities.replace('_(', '(')
+                    fam_activities = fam_activities.replace(');;', ');')
+                    fam_activities = fam_activities.replace('._', '.')
+                    fam_activities = fam_activities.replace('EC_', 'EC')
+                    fam_activities = fam_activities.replace(':_', ':')
+                    fam_activities = fam_activities.replace(';_', ';')
+                    fam_activities = fam_activities.replace(',_', ',')
+                    fam_activities = fam_activities.replace(':', '_')
+                    fam_activities = fam_activities.replace('_;', ';')
+                    fam_activities = fam_activities.replace('_[', '[')
+                    fam_activities = fam_activities.strip()
                     col_desc_dict[fam_id] = fam_activities
                     col_desc_dict[fam_id] = '%s__%s' % (fam_id, fam_activities)
         else:
@@ -197,12 +217,6 @@ def subset_df(args):
             if each_col not in cols_found_list:
                 cols_to_keep_list.append(each_col)
 
-    # sort rows and cols
-    if sort_row is True:
-        rows_to_keep_list = sorted(rows_to_keep_list)
-    if sort_col is True:
-        cols_to_keep_list = sorted(cols_to_keep_list)
-
     if len(rows_to_keep_list) == 0:
         if len(cols_to_keep_list) == 0:
             subset_df = df.loc[:, :]
@@ -225,10 +239,13 @@ def subset_df(args):
     if rm_zero_col is True:
         subset_df = subset_df.loc[:, (subset_df != 0).any(axis=0)]
 
+    if rm_na_col is True:
+        subset_df = subset_df.loc[:, ~subset_df.eq('na').all()]
+
     # rename columns
     if len(col_desc_dict) > 0:
         current_columns = subset_df.columns.tolist()
-        new_columns = [col_desc_dict[i] for i in current_columns]
+        new_columns = [col_desc_dict.get(i, i) for i in current_columns]
         subset_df.columns = new_columns
 
     # rename rows
@@ -238,6 +255,11 @@ def subset_df(args):
 
     if replace_0_with_na is True:
         subset_df.replace(0, 'NA', inplace=True)
+
+    if sort_col is True:
+        subset_df = subset_df[sorted(subset_df.columns)]
+    if sort_row is True:
+        subset_df = subset_df[sorted(subset_df.rows)]
 
     subset_df.to_csv(file_out, sep=sep_symbol)
 
@@ -254,6 +276,7 @@ if __name__ == '__main__':
     subset_df_parser.add_argument('-e',         required=False, action='store_true',    help='subset df by excluding the specified rows/columns')
     subset_df_parser.add_argument('-m',         required=False, action='store_true',    help='convert 0 to -1')
     subset_df_parser.add_argument('-rm0col',    required=False, action='store_true',    help='remove columns contain only 0')
+    subset_df_parser.add_argument('-rm_na_col', required=False, action='store_true',    help='remove columns contain only na')
     subset_df_parser.add_argument('-skip1row',  required=False, action='store_true',    help='skip the 1st row of the -c/-r file')
     subset_df_parser.add_argument('-sr',        required=False, action='store_true',    help='sort rows')
     subset_df_parser.add_argument('-sc',        required=False, action='store_true',    help='sort columns')
