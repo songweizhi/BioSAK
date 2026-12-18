@@ -146,12 +146,10 @@ def print_main_help():
        compare                 ->  Compare sets
     
     HPC related
+       hpc4                    ->  Submit jobs on HKUST hpc4
        js_cmds                 ->  Put commands in job scripts
        exe_cmds                ->  Execute commands with multiprocessing
-       submitHPC               ->  A wrapper for submitHPC.sh
        srun                    ->  srun one-line commands on HKUST hpc3
-       js_hpc3                 ->  Put commands in job scripts (HKUST hpc3)
-       hpc4                    ->  Submit jobs on HKUST hpc4
 
     Diagram and visualization
        VisGeneFlk              ->  Visualize gene flanking regions
@@ -792,15 +790,6 @@ if __name__ == '__main__':
         args = vars(parser.parse_args())
         prefix_file.prefix_file(args)
 
-    elif sys.argv[1] == 'submitHPC':
-        from BioSAK import submitHPC
-        submitHPC_parser = subparsers.add_parser('submitHPC', usage=submitHPC.submitHPC_usage)
-        submitHPC_parser.add_argument('-p', required=True,                          help='js prefix')
-        submitHPC_parser.add_argument('-c', required=True,                          help='commands txt')
-        submitHPC_parser.add_argument('-t', required=False, type=int, default=1,    help='number of threads')
-        args = vars(parser.parse_args())
-        submitHPC.submitHPC(args)
-
     elif sys.argv[1] == 'KeepRemovingTmp':
         from BioSAK import KeepRemovingTmp
         KeepRemovingTmp_parser = subparsers.add_parser('KeepRemovingTmp', usage=KeepRemovingTmp.KeepRemovingTmp_usage)
@@ -820,18 +809,18 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'hpc4':
         from BioSAK import hpc4
         hpc4_parser = subparsers.add_parser('hpc4', usage=hpc4.hpc4_usage)
-        hpc4_parser.add_argument('-c',        required=True,                          help='command to submit')
-        hpc4_parser.add_argument('-n',        required=True,                          help='job name')
-        hpc4_parser.add_argument('-email',    required=False, default=None,           help='email address')
-        hpc4_parser.add_argument('-wt',       required=False, default='23:59:59',     help='walltime, default: 23:59:59')
-        hpc4_parser.add_argument('-node',     required=False, type=int, default=1,    help='number of node, default: 1')
-        hpc4_parser.add_argument('-t',        required=False, type=int, default=12,   help='number of core, default: 12')
-        hpc4_parser.add_argument('-tpc',      required=False, type=int, default=1,    help='number of core per command, default: 1')
-        hpc4_parser.add_argument('-m',        required=False, default='60G',          help='memory, default: 60G')
-        hpc4_parser.add_argument('-a',        required=False, default='marmolecol',   help='-A, marmolecol or spongeholobiont, default: marmolecol')
-        hpc4_parser.add_argument('-q',        required=False, default='amd',          help='queue, select from: amd, intel, gpu-a30, gpu-l20 and gpu-rtx5880, default: amd')
-        hpc4_parser.add_argument('-conda',    required=False, default='mybase2',      help='conda environment, default: mybase2')
-        hpc4_parser.add_argument('-srun',     required=False, action='store_true',    help='use srun')
+        hpc4_parser.add_argument('-c',          required=True,                          help='command to submit')
+        hpc4_parser.add_argument('-n',          required=True,                          help='job name')
+        hpc4_parser.add_argument('-email',      required=False, default=None,           help='email address')
+        hpc4_parser.add_argument('-wt',         required=False, default='23:59:59',     help='walltime, default: 23:59:59')
+        hpc4_parser.add_argument('-node',       required=False, type=int, default=1,    help='node number, default: 1')
+        hpc4_parser.add_argument('-t',          required=False, type=int, default=12,   help='core number, default: 12')
+        hpc4_parser.add_argument('-tpc',        required=False, type=int, default=1,    help='core per command, specify if you provided >1 commands in a file to -c, default: 1')
+        hpc4_parser.add_argument('-m',          required=False, default='60G',          help='memory, default: 60G')
+        hpc4_parser.add_argument('-a',          required=False, default='marmolecol',   help='-A, marmolecol or spongeholobiont, default: marmolecol')
+        hpc4_parser.add_argument('-q',          required=False, default='amd',          help='queue, select from: amd, intel, gpu-a30, gpu-l20 and gpu-rtx5880, default: amd')
+        hpc4_parser.add_argument('-conda',      required=False, default='mybase2',      help='conda environment, default: mybase2')
+        hpc4_parser.add_argument('-srun',       required=False, action='store_true',    help='use srun')
         args = vars(parser.parse_args())
         hpc4.hpc4(args)
 
